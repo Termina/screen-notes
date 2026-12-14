@@ -4,7 +4,7 @@ Screen notes
 
 > Put some notes on screen.
 
-开发构建使用 Calcit 和 `@calcit/procs` 0.61.0，配套 Respo 0.20.7 与 UI 0.16.12。升级后重新安装依赖并生成前端资源；桌面使用方式保持不变。
+开发构建使用 Calcit 和 `@calcit/procs` 0.62.0，配套 Respo 0.20.14 与 UI 0.16.17。升级后重新安装依赖并生成前端资源；桌面使用方式保持不变。
 
 ### Usage
 
