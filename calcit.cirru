@@ -20,7 +20,7 @@
               {}
                 :style $ merge ui/global ui/fullscreen $ {} (:background-color |#f0f0f0)
                 :on-click $ fn (e d!)
-                  hint-fn $ Fn respo.schema/RespoEvent
+                  fn-type $ Fn respo.schema/RespoEvent
                     Fn schema/Action (-> Unit) (:features :state :io)
                     -> Unit
                     :features :js-ffi :state :io
@@ -28,13 +28,13 @@
                       event $ mouse-event-host $ :event e
                     d! $ schema/Action :add-note (- event.:client-x 12) (- event.:client-y 12)
                 :on-dragover $ fn (e d!)
-                  hint-fn $ Fn respo.schema/RespoEvent
+                  fn-type $ Fn respo.schema/RespoEvent
                     Fn schema/Action (-> Unit) (:features :state :io)
                     -> Unit
                     :features :js-ffi :state :io
                   .prevent-default! $ event-host $ :event e
                 :on-drop $ fn (e d!)
-                  hint-fn $ Fn respo.schema/RespoEvent
+                  fn-type $ Fn respo.schema/RespoEvent
                     Fn schema/Action (-> Unit) (:features :state :io)
                     -> Unit
                     :features :js-ffi :state :io
@@ -58,13 +58,13 @@
                     :left $ :x note
                   :draggable true
                   :on-click $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn schema/Action (-> Unit) (:features :state :io)
                       -> Unit
                       :features :js-ffi :state :io
                     .stop-propagation! $ event-host $ :event e
                   :on-dragstart $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn schema/Action (-> Unit) (:features :state :io)
                       -> Unit
                       :features :js-ffi :state :io
@@ -72,7 +72,7 @@
                         event $ mouse-event-host $ :event e
                       d! $ schema/Action :begin-drag (:id note) event.:client-x event.:client-y
                   :on-dragend $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn schema/Action (-> Unit) (:features :state :io)
                       -> Unit
                       :features :state :io
@@ -82,14 +82,14 @@
                   :placeholder |Note
                   :style $ merge ui/input $ {} (:width 160)
                   :on-input $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn schema/Action (-> Unit) (:features :state :io)
                       -> Unit
                       :features :js-ffi :state :io
                     d! $ schema/Action :update-note (:id note) (event-value e)
                 button $ {} (:inner-text "|×") (:title "|Delete note")
                   :on-click $ fn (e d!)
-                    hint-fn $ Fn respo.schema/RespoEvent
+                    fn-type $ Fn respo.schema/RespoEvent
                       Fn schema/Action (-> Unit) (:features :state :io)
                       -> Unit
                       :features :js-ffi :state :io
@@ -167,13 +167,11 @@
                     (:none) &unit
                   reset! *drag None
               (:cancel-drag) (reset! *drag None)
-            , &unit
+            render-app!
           :examples $ []
-          :schema $ quote $ Fn schema/Action (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (println "|Screen Notes started.") (render-app!)
-            add-watch! *notes :changes $ fn (s p) (render-app!)
-            , &unit
+          :code $ quote $ defn main! () (println "|Screen Notes started.") (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'mount-target $ %{} 'CodeEntry (:doc |)
@@ -183,10 +181,7 @@
           :schema $ quote respo.dom/DomElement
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-nullish? build-errors)
-              do (remove-watch! *notes :changes) (render-app!)
-                add-watch! *notes :changes $ fn (s p) (render-app!)
-              , &unit
+            if (js-nullish? build-errors) (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'render-app! $ %{} 'CodeEntry (:doc |)
