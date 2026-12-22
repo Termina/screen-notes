@@ -3,18 +3,16 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/
       :type-slots $ {} $ :dispatch-op 'app.schema/Action
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'Note $ %{} 'CodeEntry (:doc |)
+        'Note $ %{} 'CodeEntry
           :code $ quote $ defstruct Note (:id String) (:x Number) (:y Number) (:text String)
-          :examples $ []
           :schema $ quote StructDef
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (notes)
             div
               {}
@@ -46,9 +44,8 @@
                 {} $ :style $ {} (:width |100%) (:height |100%)
                 map-indexed notes $ fn (idx note)
                   [] (:id note) (comp-note note)
-          :examples $ []
           :schema $ quote $ Fn (List Note) (-> respo.schema/Component) (:features :js-ffi)
-        'comp-note $ %{} 'CodeEntry (:doc |)
+        'comp-note $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-note (note)
             [] (effect-focus)
               div
@@ -95,9 +92,8 @@
                       :features :js-ffi :state :io
                     .stop-propagation! $ event-host $ :event e
                     d! $ schema/Action :remove-note $ :id note
-          :examples $ []
           :schema $ quote $ Fn Note (-> respo.schema/Component) (:features :js-ffi)
-        'effect-focus $ %{} 'CodeEntry (:doc |)
+        'effect-focus $ %{} 'CodeEntry
           :code $ quote $ defeffect effect-focus () (action el at?)
             when (= action :mount)
               match
@@ -105,34 +101,28 @@
                 (:some target) (.focus! target)
                 (:none) &unit
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> respo.schema/Effect) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.core :as ui)
-            respo.core :refer $ defcomp defeffect div span input button <> list-> event-value
-            respo.comp.space :refer $ =<
-            app.schema :as schema
-            js-ffi.browser :refer $ mouse-event-host event-host
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.core :as ui)
+          respo.core :refer $ defcomp defeffect div span input button <> list-> event-value
+          respo.comp.space :refer $ =<
+          app.schema :as schema
+          js-ffi.browser :refer $ mouse-event-host event-host
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*drag $ %{} 'CodeEntry (:doc |)
+        '*drag $ %{} 'CodeEntry
           :code $ quote $ defref *drag None
-          :examples $ []
           :schema $ quote $ Ref (Option Drag)
-        '*next-id $ %{} 'CodeEntry (:doc |)
+        '*next-id $ %{} 'CodeEntry
           :code $ quote $ defref *next-id 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*notes $ %{} 'CodeEntry (:doc |)
+        '*notes $ %{} 'CodeEntry
           :code $ quote $ defref *notes ([])
-          :examples $ []
           :schema $ quote $ Ref (List Note)
-        'Drag $ %{} 'CodeEntry (:doc |)
+        'Drag $ %{} 'CodeEntry
           :code $ quote $ defstruct Drag (:id String) (:x Number) (:y Number)
-          :examples $ []
           :schema $ quote StructDef
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (action)
             match action
               (:add-note x y)
@@ -168,42 +158,35 @@
                   reset! *drag None
               (:cancel-drag) (reset! *drag None)
             render-app!
-          :examples $ []
           :schema $ quote $ Fn schema/Action (-> Unit) (:features :io :js-ffi :state)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (println "|Screen Notes started.") (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             .unwrap $ query-selector |.app
-          :examples $ []
           :schema $ quote respo.dom/DomElement
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors) (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with! mount-target
               fn () $ comp-container @*notes
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with!
-            respo.ffi.browser :refer $ query-selector
-            app.comp.container :refer $ comp-container Note
-            app.schema :as schema
-            |./calcit.build-errors :default build-errors
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with!
+          respo.ffi.browser :refer $ query-selector
+          app.comp.container :refer $ comp-container Note
+          app.schema :as schema
+          |./calcit.build-errors :default build-errors
     'app.schema $ %{} 'FileEntry
       :defs $ {} $ 'Action
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defenum Action (:add-note Number Number) (:update-note String String) (:remove-note String) (:begin-drag String Number Number) (:end-drag Number Number) (:cancel-drag)
-          :examples $ []
           :schema $ quote EnumDef
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema
