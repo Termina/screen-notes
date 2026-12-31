@@ -44,7 +44,7 @@
                 {} $ :style $ {} (:width |100%) (:height |100%)
                 map-indexed notes $ fn (idx note)
                   [] (:id note) (comp-note note)
-          :schema $ quote $ Fn (List Note) (-> respo.schema/Component) (:features :js-ffi)
+          :schema $ quote $ Fn (List Note) (-> respo.schema/Component) (:features :io :js-ffi :state)
         'comp-note $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-note (note)
             [] (effect-focus)
@@ -92,7 +92,7 @@
                       :features :js-ffi :state :io
                     .stop-propagation! $ event-host $ :event e
                     d! $ schema/Action :remove-note $ :id note
-          :schema $ quote $ Fn Note (-> respo.schema/Component) (:features :js-ffi)
+          :schema $ quote $ Fn Note (-> respo.schema/Component) (:features :io :js-ffi :state)
         'effect-focus $ %{} 'CodeEntry
           :code $ quote $ defeffect effect-focus () (action el at?)
             when (= action :mount)
